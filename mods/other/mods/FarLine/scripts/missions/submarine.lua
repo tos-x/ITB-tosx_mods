@@ -262,7 +262,7 @@ local originalMove = {
 
 function Move:GetTargetArea(p1)
 	local moveSkill = nil
-	if Board:GetPawn(p1):GetType() == "tosx_mission_sub1" then
+	if Board:GetPawn(p1) and Board:GetPawn(p1):GetType() == "tosx_mission_sub1" then
 		moveSkill = tosx_sub1_swim_skill
 	end
 
