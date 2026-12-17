@@ -7,7 +7,7 @@ return {
 	Gamestart_PostVictory = {"One more go.","Let's hope this timeline goes as well as the last.","Each of these timelines is another chance to find the cause of this invasion."},
 	Death_Revived = {"Well, it's good to be back.","It's going to take more than that to kill me."},
 	Death_Main = {"I... underestimated y-","Clever girl."},
-	Death_Response = {"No!","We lost #main_first"},
+	Death_Response = {"No!","We lost #main_first."},
 	Death_Response_AI = {"Lost one of our machines.","Guess it's up to us now."},
 	TimeTravel_Win = {"We did it.","This world will survive."},
 	Gameover_Start = {"This world is doomed.","I don't see a way out of this one."},
