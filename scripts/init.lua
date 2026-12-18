@@ -5,7 +5,7 @@ return {
 	description = "Mods by tosx.",
 	icon = "scripts/icon.png",
 	submodFolders = {"mods/"},
-	version = "1.30",
+	version = "1.31",
 	init = function() end,
 	load = function() end
 }
