@@ -91,6 +91,22 @@ function this:init(mod)
 	end
 end
 
+local function handlelava()
+	local mission = GetCurrentMission()
+	if not mission then return false end
+    
+    local point = mission.tosxcypherlava
+    if point then
+        mission.tosxcypherlava = nil
+        Board:SetTerrain(point, TERRAIN_WATER)
+    end
+end
+
+tosx_cypher_emitter = Emitter_Pod_Burst:new{
+	image = "effects/smoke/art_smoke.png",
+	y = 20,
+}
+
 function this:load()
 
 	modApi:addMissionUpdateHook(function(mission, pawn, oldPosition)
@@ -101,6 +117,12 @@ function this:load()
 				if Board:IsSmoke(p) then
 					Board:SetSmoke(p, false, true)
 				end
+                if Board:IsTerrain(p,TERRAIN_LAVA) then
+                    Board:SetTerrain(p, TERRAIN_ROAD)
+                    modApi:runLater(handlelava)
+                    mission.tosxcypherlava = p
+					Board:AddBurst(p,"tosx_cypher_emitter", DIR_NONE)
+                end
 				if Board:GetPawn(id):IsFire() then
 					local ret = SkillEffect()
 					local damage = SpaceDamage(p)
@@ -129,7 +151,7 @@ function this:load()
 						Board:GetPawn(pawn:GetId()):SetAcid(false)
 						
 						Board:SetAcid(point, false)
-						Board:GetPawn(pawn:GetId()):SetSpace(point)					
+						Board:GetPawn(pawn:GetId()):SetSpace(point)
 						--LOG("Cypher acid water cleared C")
 					else
 						pawn:SetAcid(false)

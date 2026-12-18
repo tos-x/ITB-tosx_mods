@@ -6,7 +6,7 @@ local mod = {
 	icon = "img/icons/mod_icon.png",
 	description = "New pilots with unique abilities.",
 	dependencies = {
-        modApiExt = "1.21",
+        modApiExt = "1.22",
         memedit = "1.0.4",
     }
 }
